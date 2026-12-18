@@ -1,0 +1,173 @@
+/* Hide all page content while Face ID is locked */
+body.faceid-locked > *:not(#faceidOverlay) {
+    display: none !important;
+}
+
+/* Face ID Lock Screen Overlay */
+.faceid-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background:
+        radial-gradient(640px 420px at 20% 20%, rgba(79, 70, 229, 0.28), transparent 60%),
+        radial-gradient(560px 380px at 80% 80%, rgba(124, 58, 237, 0.24), transparent 60%),
+        #070b14;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.faceid-overlay.unlocked {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.faceid-card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(15, 23, 42, 0.86);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 26px;
+    padding: 28px 24px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+}
+
+.faceid-badge {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: rgba(99, 102, 241, 0.18);
+    color: #a5b4fc;
+    border: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.faceid-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.faceid-sub {
+    font-size: 13.5px;
+    color: #94a3b8;
+    line-height: 1.45;
+}
+
+.faceid-scanner {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    padding: 6px;
+    background: conic-gradient(from 0deg, #4f46e5, #7c3aed, #38bdf8, #4f46e5);
+    box-shadow: 0 0 34px rgba(79, 70, 229, 0.35);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.faceid-scanner.scanning {
+    animation: faceidSpin 2.6s linear infinite;
+}
+
+.faceid-scanner.success {
+    animation: none;
+    background: #10b981;
+    box-shadow: 0 0 38px rgba(16, 185, 129, 0.55);
+}
+
+.faceid-scanner.denied {
+    animation: none;
+    background: #ef4444;
+    box-shadow: 0 0 38px rgba(239, 68, 68, 0.55);
+}
+
+@keyframes faceidSpin {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+.faceid-video-wrap {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #020617;
+    position: relative;
+}
+
+.faceid-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+.faceid-status {
+    min-height: 22px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.faceid-status.ok { color: #34d399; }
+.faceid-status.err { color: #f87171; }
+
+.faceid-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.faceid-btn {
+    width: 100%;
+    height: 44px;
+    border-radius: 12px;
+    border: none;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+    transition: filter 0.2s ease, transform 0.14s ease;
+}
+
+.faceid-btn:hover:not(:disabled) { filter: brightness(1.08); }
+.faceid-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.faceid-btn-ghost {
+    width: 100%;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.faceid-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.hidden {
+    display: none !important;
+}

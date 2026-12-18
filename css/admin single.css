@@ -1,0 +1,134 @@
+/* ==========================================================================
+   ADMIN SINGLE USER — PRO DESIGN SYSTEM
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(850px 400px at 50% -10%, rgba(79, 70, 229, 0.1), transparent 60%),
+        #f4f6fa;
+    color: #0b1220;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;
+    gap: 18px;
+}
+
+.all_img {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ffffff;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25), 0 14px 30px rgba(15, 23, 42, 0.14);
+    background-color: #e2e8f0;
+}
+
+.all_body {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    background-color: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 20px 45px -16px rgba(15, 23, 42, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.delete-btn {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(220, 38, 38, 0.18);
+    border-radius: 12px;
+    background-color: #fef2f2;
+    color: #dc2626;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+    background-color: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(220, 38, 38, 0.25);
+}
+
+.delete-btn:active {
+    transform: scale(0.96);
+}
+
+.all_title {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    padding-right: 52px;
+    line-height: 1.25;
+}
+
+.all_phone {
+    font-size: 15px;
+    font-weight: 600;
+    color: #4f46e5;
+}
+
+.all_email {
+    font-size: 14.5px;
+    color: #475569;
+    line-height: 1.4;
+}
+
+.all_gander {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-transform: capitalize;
+    color: #4f46e5;
+    background: rgba(79, 70, 229, 0.08);
+    border: 1px solid rgba(79, 70, 229, 0.16);
+}
+
+.loacion__src {
+    margin-top: 8px;
+    width: 100%;
+    height: 300px;
+    border-radius: 16px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    background-color: #f8fafc;
+}
+
+@media (max-width: 480px) {
+    .all_body {
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    .all_title {
+        font-size: 22px;
+    }
+
+    .loacion__src {
+        height: 240px;
+    }
+}
